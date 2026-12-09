@@ -1,0 +1,842 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AU L1 Support — Monthly Report — November 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --vs-violet:       #4A3CE1;
+    --vs-violet-50:    #A49DF0;
+    --vs-violet-30:    #C9C4F6;
+    --vs-violet-15:    #E4E2FB;
+    --vs-violet-dark:  #221C66;
+    --vs-white:        #FFFFFF;
+    --red:    #EF4444; --red-bg: #FEF2F2;
+    --amber:  #F59E0B; --amber-bg: #FFFBEB;
+    --green:  #10B981; --green-bg: #ECFDF5;
+    --gray-50: #F9FAFB; --gray-100: #F3F4F6; --gray-200: #E5E7EB;
+    --gray-500: #6B7280; --gray-700: #374151; --gray-900: #111827;
+    --vs-font-display: 'Manrope', system-ui, sans-serif;
+    --vs-font-body:    'Inter', system-ui, sans-serif;
+    --ink: #221C66; --surface: #FFFFFF; --grid: #F3F4F6;
+  }
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--gray-100); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--vs-font-body); background: var(--gray-100); color: var(--gray-900); font-size: 14px; line-height: 1.5; }
+
+  .header { background: var(--vs-violet-dark); }
+  .header-inner { max-width: 1400px; margin: 0 auto; padding: 28px 40px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .header-logo { display: flex; align-items: center; gap: 16px; }
+  .header-logo svg { height: 32px; width: auto; }
+  .header-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.25); }
+  .header-title { font-family: var(--vs-font-display); color: var(--vs-white); }
+  .header-title h1 { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.3px; }
+  .header-title p { font-size: 13px; color: var(--vs-violet-30); font-family: var(--vs-font-body); margin-top: 3px; }
+  .header-meta { text-align: right; color: var(--vs-violet-30); font-size: 12px; }
+  .header-meta strong { display: block; color: var(--vs-white); font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+
+  .subnav { background: var(--vs-violet-dark); border-top: 1px solid rgba(255,255,255,0.1); }
+  .subnav-inner { max-width: 1400px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; }
+  .tab-btn { padding: 10px 18px; font-family: var(--vs-font-body); font-size: 13px; font-weight: 500; color: var(--vs-violet-30); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: color .15s, border-color .15s; white-space: nowrap; }
+  .tab-btn:hover { color: var(--vs-white); }
+  .tab-btn.active { color: var(--vs-white); border-bottom-color: var(--vs-violet-50); }
+
+  .main { max-width: 1400px; margin: 0 auto; padding: 32px 40px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; margin-bottom: 28px; }
+  .kpi-card { background: var(--surface); border-radius: 12px; padding: 20px 20px 16px; border: 1px solid var(--gray-200); position: relative; overflow: hidden; }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--vs-violet); }
+  .kpi-card.red::before { background: var(--red); }
+  .kpi-card.amber::before { background: var(--amber); }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--gray-500); margin-bottom: 8px; }
+  .kpi-value { font-family: var(--vs-font-display); font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1; }
+  .kpi-sub { font-size: 12px; color: var(--gray-500); margin-top: 6px; }
+  .badge-red { background: var(--red-bg); color: var(--red); padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .badge-amber { background: var(--amber-bg); color: #B45309; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .badge-green { background: var(--green-bg); color: #065F46; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .badge-violet { background: var(--vs-violet-15); color: var(--ink); padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-block; }
+
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .section-head h2 { font-family: var(--vs-font-display); font-size: 16px; font-weight: 700; color: var(--ink); }
+  .section-head .section-sub { font-size: 13px; color: var(--gray-500); }
+
+  .card { background: var(--surface); border-radius: 12px; border: 1px solid var(--gray-200); padding: 24px; margin-bottom: 24px; }
+  .card-title { font-family: var(--vs-font-display); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .card-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--vs-violet); flex-shrink: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .grid-60-40 { display: grid; grid-template-columns: 60fr 40fr; gap: 24px; }
+  .grid-55-45 { display: grid; grid-template-columns: 55fr 45fr; gap: 24px; }
+
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap-tall { position: relative; height: 340px; }
+  .chart-wrap-sm { position: relative; height: 200px; }
+
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { padding: 8px 12px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--gray-500); border-bottom: 2px solid var(--gray-200); white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .1s; }
+  tbody tr:hover { background: var(--gray-50); }
+  tbody td { padding: 9px 12px; color: var(--gray-700); vertical-align: middle; }
+  td.name { font-weight: 600; color: var(--gray-900); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  td.center { text-align: center; }
+
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+  .pill-red    { background: var(--red-bg); color: var(--red); }
+  .pill-amber  { background: var(--amber-bg); color: #92400E; }
+  .pill-green  { background: var(--green-bg); color: #065F46; }
+  .pill-gray   { background: var(--gray-100); color: var(--gray-500); }
+  .pill-violet { background: var(--vs-violet-15); color: var(--ink); }
+
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .progress-label { width: 170px; font-size: 12px; color: var(--gray-700); flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .progress-bar-wrap { flex: 1; height: 8px; background: var(--gray-100); border-radius: 99px; overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: 99px; background: var(--vs-violet); }
+  .progress-bar.red { background: var(--red); }
+  .progress-bar.amber { background: var(--amber); }
+  .progress-val { width: 44px; text-align: right; font-size: 12px; font-weight: 600; color: var(--gray-700); flex-shrink: 0; }
+
+  .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .insight-card { border-radius: 10px; padding: 16px 18px; border-left: 4px solid; }
+  .insight-card.critical { background: var(--red-bg); border-color: var(--red); }
+  .insight-card.warning  { background: var(--amber-bg); border-color: var(--amber); }
+  .insight-card.info     { background: var(--vs-violet-15); border-color: var(--vs-violet); }
+  .insight-card h4 { font-family: var(--vs-font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .insight-card.critical h4 { color: var(--red); }
+  .insight-card.warning  h4 { color: #B45309; }
+  .insight-card.info     h4 { color: var(--vs-violet); }
+  .insight-card p { font-size: 12px; line-height: 1.5; color: var(--gray-700); }
+
+  .action-list { list-style: none; }
+  .action-list li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-100); align-items: flex-start; }
+  .action-list li:last-child { border-bottom: none; }
+  .action-num { width: 24px; height: 24px; border-radius: 50%; background: var(--vs-violet); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .action-num.red   { background: var(--red); }
+  .action-num.amber { background: var(--amber); }
+  .action-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; }
+  .action-text p { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+
+  .dq-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-100); }
+  .dq-item:last-child { border-bottom: none; }
+  .dq-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--red-bg); color: var(--red); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .dq-icon.amber { background: var(--amber-bg); color: var(--amber); }
+  .dq-desc { flex: 1; }
+  .dq-desc strong { font-size: 13px; font-weight: 600; display: block; color: var(--gray-900); }
+  .dq-desc span { font-size: 12px; color: var(--gray-500); }
+  .dq-count { font-family: var(--vs-font-display); font-size: 18px; font-weight: 800; color: var(--red); }
+  .dq-count.amber { color: var(--amber); }
+
+  .footer-note { margin-top: 32px; padding: 12px 16px; background: var(--vs-violet-15); border-radius: 8px; font-size: 12px; color: var(--ink); display: flex; gap: 8px; align-items: flex-start; }
+
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3,1fr); }
+    .grid-2, .grid-60-40, .grid-55-45, .grid-3 { grid-template-columns: 1fr; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .main { padding: 20px 16px 40px; }
+    .header-inner { padding: 20px 16px; flex-direction: column; align-items: flex-start; }
+    .subnav-inner { padding: 0 16px; overflow-x: auto; }
+  }
+
+  img { max-width:100%; }
+  .progress-label { width: 210px; }
+  .badge-violet, .pill-violet { color: var(--ink); }
+  .insight-grid.five { grid-template-columns: repeat(3, 1fr); }
+  .tbl-wrap { overflow-x:auto; }
+  .note-sm { font-size:12px; color:var(--gray-500); margin-bottom:14px; }
+  .note-sm strong { color: var(--gray-900); }
+  .month-row td.name { width: 120px; }
+  .delta-up { color: var(--red); font-weight:600; font-size:11px; }
+  .delta-down { color: var(--green); font-weight:600; font-size:11px; }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .kpi-value { font-size: 24px; }
+    .progress-label { width: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <svg viewBox="0 0 484 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:28px;width:auto;">
+        <g clip-path="url(#hc)">
+          <path d="M483.042 60.77H474.165L462.769 45.39L458.186 50.32V60.77H450.713V11.48H458.186V41.41L463.513 35.4L473.505 24.17H481.969L468.963 38.72L483.042 60.77Z" fill="white"/>
+          <path d="M436.098 49.2H443.241C442.952 51.44 442.209 53.47 441.053 55.26C439.773 57.2 437.998 58.74 435.768 59.86C433.538 60.98 430.855 61.51 427.799 61.51C424.166 61.51 421.028 60.73 418.427 59.11C415.867 57.54 413.844 55.3 412.44 52.52C411.036 49.66 410.334 46.34 410.334 42.61C410.334 38.88 411.077 35.57 412.481 32.71C413.926 29.89 415.908 27.65 418.509 26.07C421.069 24.46 424.207 23.67 427.758 23.67C430.69 23.67 433.332 24.21 435.603 25.29C437.874 26.36 439.69 27.9 441.012 29.85C442.209 31.59 442.952 33.62 443.241 35.9H436.098C435.644 34.16 434.777 32.71 433.538 31.5C432.135 30.14 430.194 29.43 427.882 29.43C425.9 29.43 424.125 30.01 422.638 31.05C421.152 32.13 419.996 33.62 419.17 35.61C418.386 37.51 417.973 39.84 417.973 42.45C417.973 45.06 418.386 47.46 419.17 49.41C419.954 51.4 421.111 52.93 422.597 54.05C424.083 55.13 425.859 55.67 427.882 55.67C429.286 55.67 430.607 55.38 431.722 54.84C432.878 54.26 433.869 53.47 434.612 52.4C435.273 51.52 435.768 50.45 436.098 49.2Z" fill="white"/>
+          <path d="M165.946 11.48L148.646 60.77H138.365L121.065 11.48H129.571L142.577 50.9L144.311 50.9L157.441 11.48H165.946Z" fill="white"/>
+          <path d="M199.6 32.62C198.196 29.76 196.173 27.57 193.572 25.99C190.971 24.46 187.874 23.67 184.323 23.67C180.773 23.67 177.676 24.46 175.075 25.99C172.474 27.57 170.45 29.8 169.005 32.62C167.602 35.44 166.9 38.8 166.9 42.61C166.9 46.43 167.602 49.78 169.005 52.6C170.45 55.38 172.474 57.62 175.075 59.15C177.676 60.73 180.773 61.51 184.323 61.51C187.874 61.51 190.971 60.73 193.572 59.15C196.173 57.62 198.196 55.42 199.6 52.6C201.045 49.74 201.789 46.39 201.789 42.61C201.789 38.84 201.045 35.44 199.6 32.62ZM193.118 49.12C192.416 51.11 191.301 52.77 189.856 53.93C188.411 55.17 186.553 55.79 184.365 55.79C182.176 55.79 180.277 55.17 178.791 53.97C177.346 52.77 176.231 51.11 175.529 49.12C174.827 47.17 174.497 44.98 174.497 42.57C174.497 40.17 174.827 37.97 175.529 36.02C176.231 33.99 177.346 32.37 178.791 31.17C180.277 29.93 182.176 29.31 184.365 29.31C186.553 29.31 188.37 29.93 189.856 31.17C191.301 32.37 192.416 34.03 193.118 36.02C193.82 37.97 194.15 40.17 194.15 42.57C194.15 44.98 193.82 47.17 193.118 49.12Z" fill="white"/>
+          <path d="M216.899 24.17H209.426V60.77H216.899V24.17Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M220.864 11.24L217.23 17.54H209.922L213.556 11.24H220.864Z" fill="white"/>
+          <path d="M250.26 49.21H257.402C257.113 51.45 256.37 53.48 255.214 55.26C253.934 57.21 252.159 58.74 249.929 59.86C247.7 60.98 245.016 61.52 241.96 61.52C238.327 61.52 235.189 60.73 232.588 59.11C230.028 57.54 228.005 55.3 226.601 52.52C225.197 49.66 224.495 46.35 224.495 42.62C224.495 38.89 225.239 35.57 226.642 32.71C228.087 29.89 230.111 27.65 232.671 26.08C235.23 24.46 238.368 23.67 241.919 23.67C244.851 23.67 247.493 24.21 249.764 25.29C252.035 26.37 253.852 27.9 255.173 29.85C256.37 31.59 257.113 33.62 257.402 35.9H250.26C249.805 34.16 248.938 32.71 247.7 31.51C246.296 30.14 244.355 29.44 242.043 29.44C240.061 29.44 238.286 30.02 236.799 31.05C235.313 32.13 234.157 33.62 233.331 35.61C232.547 37.52 232.134 39.84 232.134 42.45C232.134 45.06 232.547 47.47 233.331 49.41C234.116 51.4 235.272 52.94 236.758 54.06C238.245 55.14 240.02 55.67 242.043 55.67C243.447 55.67 244.768 55.38 245.883 54.85C247.039 54.26 248.03 53.48 248.773 52.4C249.434 51.53 249.929 50.45 250.26 49.21Z" fill="white"/>
+          <path d="M270.696 44.19H297.08V42.16C297.08 38.92 296.625 36.11 295.717 33.78C294.85 31.46 293.653 29.56 292.125 28.06C290.597 26.57 288.822 25.45 286.84 24.75C284.858 24.04 282.711 23.67 280.482 23.67C277.013 23.67 273.958 24.46 271.398 26.03C268.838 27.65 266.815 29.89 265.37 32.71C263.966 35.57 263.223 38.88 263.223 42.7C263.223 46.51 263.966 49.91 265.37 52.73C266.815 55.55 268.838 57.7 271.439 59.23C274.082 60.73 277.261 61.51 280.936 61.51C283.785 61.51 286.345 61.1 288.533 60.23C290.68 59.36 292.497 58.16 293.859 56.58C295.098 55.26 295.965 53.68 296.502 51.91L289.524 51.11C289.111 52.06 288.533 52.89 287.831 53.56C286.964 54.39 285.973 54.97 284.817 55.38C283.702 55.79 282.422 55.96 281.06 55.96C278.995 55.96 277.178 55.5 275.61 54.63C274.041 53.72 272.802 52.4 271.935 50.74C271.233 49.37 270.737 47.75 270.655 45.93V44.19H270.696ZM270.737 38.14C270.903 36.81 271.274 35.57 271.894 34.41C272.719 32.83 273.917 31.59 275.403 30.63C276.889 29.68 278.624 29.18 280.605 29.18C282.422 29.18 284.074 29.64 285.436 30.47C286.84 31.3 287.955 32.46 288.739 33.95C289.524 35.4 289.937 37.02 289.937 38.88V39.59H270.737V38.14Z" fill="white"/>
+          <path d="M340.598 47.26C340.598 50.08 339.896 52.56 338.451 54.68C337.048 56.83 334.942 58.53 332.217 59.73C329.45 60.94 326.065 61.56 322.142 61.56C318.22 61.56 314.999 60.94 312.192 59.78C309.467 58.62 307.278 56.87 305.751 54.68C304.347 52.61 303.521 50.12 303.315 47.22H310.912C311.118 48.83 311.696 50.24 312.605 51.36C313.637 52.65 314.999 53.6 316.651 54.22C318.261 54.84 320.078 55.13 322.101 55.13C324.124 55.13 326.023 54.8 327.592 54.18C329.203 53.52 330.524 52.61 331.432 51.44C332.382 50.24 332.877 48.79 332.919 47.18C332.877 45.68 332.423 44.4 331.556 43.44C330.73 42.49 329.574 41.66 328.129 41.04C326.725 40.46 325.115 39.92 323.257 39.42L317.518 37.93C313.472 36.9 310.251 35.32 307.939 33.25C305.709 31.18 304.595 28.48 304.595 25C304.595 22.18 305.379 19.69 306.866 17.58C308.434 15.47 310.54 13.77 313.224 12.61C315.908 11.4 319.004 10.78 322.431 10.78C325.858 10.78 328.955 11.4 331.556 12.61C334.157 13.77 336.181 15.42 337.667 17.54C338.988 19.4 339.731 21.56 339.896 23.96H332.465C332.093 21.89 331.061 20.23 329.327 19.03C327.51 17.74 325.156 17.12 322.308 17.12C320.284 17.12 318.55 17.41 317.105 18.04C315.619 18.66 314.463 19.53 313.678 20.61C312.852 21.72 312.439 23.01 312.439 24.46C312.439 25.62 312.687 26.7 313.265 27.61C313.802 28.44 314.545 29.19 315.495 29.81C316.362 30.35 317.353 30.8 318.426 31.22C319.459 31.59 320.532 31.88 321.564 32.13L326.313 33.33C328.17 33.79 329.987 34.37 331.68 35.11C333.414 35.82 334.942 36.77 336.304 37.89C337.626 38.97 338.699 40.29 339.442 41.83C340.227 43.36 340.598 45.19 340.598 47.26Z" fill="white"/>
+          <path d="M401.666 30.05C400.799 28.48 399.684 27.24 398.28 26.32C396.877 25.37 395.266 24.71 393.532 24.29C389.279 23.26 384.82 23.5 381.228 24.79C379.164 25.54 377.388 26.66 375.984 28.15C374.705 29.43 373.755 31.01 373.136 32.83L380.072 33.83C380.609 32.62 381.476 31.55 382.673 30.68C384.077 29.6 385.976 29.06 388.33 29.06C390.559 29.06 392.335 29.64 393.573 30.8C394.812 31.96 395.473 33.62 395.473 35.69C395.473 36.94 395.019 37.81 394.151 38.34C393.45 38.8 392.376 39.13 390.848 39.34C389.445 39.51 387.669 39.71 385.44 39.96C383.623 40.17 381.889 40.46 380.196 40.91C378.544 41.33 377.058 41.95 375.737 42.74C374.498 43.53 373.507 44.56 372.764 45.85C372.062 47.13 371.69 48.79 371.69 50.82C371.69 53.14 372.186 55.13 373.218 56.71C374.25 58.28 375.695 59.48 377.471 60.31C379.288 61.14 381.352 61.56 383.664 61.56C385.522 61.56 387.174 61.27 388.536 60.77C389.94 60.23 391.096 59.57 392.004 58.7C392.913 57.87 393.615 56.91 394.151 55.92L394.358 55.55H395.803V60.77H402.946V36.02C402.946 33.62 402.492 31.63 401.666 30.05ZM395.473 47.84C395.473 49.37 395.06 50.82 394.275 52.11C393.532 53.39 392.417 54.47 390.972 55.26C389.568 56 387.876 56.42 385.976 56.42C383.953 56.42 382.26 55.92 380.98 55.01C379.577 54.01 378.833 52.56 378.833 50.66C378.833 49.33 379.205 48.21 379.948 47.38C380.609 46.55 381.558 45.89 382.715 45.43C383.829 45.02 385.068 44.69 386.472 44.48L388.495 44.19C389.362 44.06 390.146 43.94 390.972 43.82C391.757 43.65 392.5 43.48 393.119 43.32C393.862 43.07 394.193 42.9 394.275 42.78L395.473 41.83V47.84Z" fill="white"/>
+          <path d="M358.476 29.68V50.04C358.476 51.44 358.683 52.48 359.096 53.19C359.55 53.97 360.21 54.55 360.954 54.76C362.151 55.26 363.72 55.3 364.876 55.05L366.486 60.65C366.115 60.73 365.702 60.85 365.165 60.98C364.215 61.14 363.183 61.27 362.027 61.31C359.921 61.35 357.981 61.06 356.329 60.36C354.636 59.61 353.357 58.57 352.366 57.12C351.416 55.63 350.962 53.81 350.962 51.53V29.68H345.553V24.13H350.962V15.05H358.476V24.13H369.955L366.775 29.64H358.476V29.68Z" fill="white"/>
+        </g>
+        <path d="M94.1436 0C96.0109 0 97.1727 2.03 96.2287 3.64L85.4616 22.01C84.7388 23.25 83.4162 24.01 81.9864 24.01H56.2031L69.0824 1.99C69.8049 0.76 71.1282 0 72.5589 0H94.1436Z" fill="white"/>
+        <path d="M66.0346 48.01C67.9015 48.01 69.0634 50.04 68.12 51.65L56.9045 70.8C56.4709 71.55 55.6771 72 54.819 72H29.4973C28.6397 72 27.8464 71.55 27.4126 70.81L14.047 48.01L0.715267 25.23C0.274209 24.47 0.274208 23.54 0.715266 22.79L13.3471 1.2C13.7806 0.46 14.5746 0 15.433 0H37.9447C39.8113 0 40.9733 2.03 40.0306 3.64L28.8269 22.79C28.3859 23.54 28.3859 24.47 28.8269 25.23L41.4587 46.82C41.8922 47.56 42.6862 48.01 43.5446 48.01H66.0346Z" fill="white"/>
+        <defs><clipPath id="hc"><rect width="362" height="51" fill="white" transform="translate(121 11)"/></clipPath></defs>
+      </svg>
+      <div class="header-divider"></div>
+      <div class="header-title">
+        <h1>AU L1 Support — Monthly Report — November 2026</h1>
+        <p>November 2026 &middot; November 1 &ndash; 30, 2026 &middot; Performance, Gaps &amp; Improvement Areas</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <strong>Reporting Period</strong>
+      November 2026 &middot; Data as of 7 Dec 2026
+      <div style="margin-top:4px;">Source: AU Support Leadership Dashboard – November, VoiceStack brand &middot; 278 tickets &middot; Closure Rate: 93.5%</div>
+    </div>
+  </div>
+  <div class="subnav">
+    <div class="subnav-inner">
+      <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+      <button class="tab-btn" onclick="switchTab('agents', this)">Agent Performance</button>
+      <button class="tab-btn" onclick="switchTab('accounts', this)">Organisation Risk</button>
+      <button class="tab-btn" onclick="switchTab('workload', this)">Workload &amp; Features</button>
+      <button class="tab-btn" onclick="switchTab('gaps', this)">Gaps &amp; Actions</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ══════════════════ OVERVIEW ══════════════════ -->
+<section id="tab-overview" class="section active">
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Tickets</div>
+      <div class="kpi-value">278</div>
+      <div class="kpi-sub">Created 1&ndash;30 Nov 2026</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Closed w/ Solve Time</div>
+      <div class="kpi-value">260</div>
+      <div class="kpi-sub"><span class="badge-green">93.5% closure rate</span></div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Open / Pending / Hold</div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-sub"><span class="badge-amber">6.5% backlog rate</span></div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Business Critical</div>
+      <div class="kpi-value">15</div>
+      <div class="kpi-sub"><span class="badge-red">5.4% &middot; P90 9.6 days</span></div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Median Resolution</div>
+      <div class="kpi-value">5.4<span style="font-size:16px;font-weight:500;color:var(--gray-500);">h</span></div>
+      <div class="kpi-sub">P90: 6.9 days</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Config/Admin Share</div>
+      <div class="kpi-value">50.4<span style="font-size:16px;font-weight:500;color:var(--gray-500);">%</span></div>
+      <div class="kpi-sub"><span class="badge-amber">39.9% of res. time</span></div>
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card info">
+      <h4>93.5% Closed, 18 Still Open</h4>
+      <p>260 of 278 November tickets are closed. The 18 still open are 9 Pending, 7 On Hold and 2 Open; 9 are older than 14 days as of 7 Dec 2026, led by #5610 Aesthetik Dental and #5617 Norlane Dental (both On Hold, 35 days). Advaith holds 9 of the 18 and Elsaba 8.</p>
+    </div>
+    <div class="insight-card info">
+      <h4>Typical Ticket Solved in Hours</h4>
+      <p>This export includes created times, so resolution is exact this month. The median ticket was solved in 5.4 hrs and Configuration / Admin work in 3.8 hrs; Holiday Calendar requests close in a median of 1.1 hrs.</p>
+    </div>
+    <div class="insight-card warning">
+      <h4>Real Issues Hold the Most Backlog</h4>
+      <p>7 of 69 Real Issue / Incident tickets are still open (10.1%), the most of any bucket. Real Issue is 24.8% of tickets but 31.0% of resolution hours, with a P90 of 8.0 days.</p>
+    </div>
+    <div class="insight-card info">
+      <h4>Opportunity — Holiday Calendar Self-Serve</h4>
+      <p>Holiday Calendar is the biggest single driver: 62 tickets (22.3% of the month). Configuration / Admin is 50.4% of volume but only 39.9% of resolution time — fast, repeatable work suited to self-serve.</p>
+    </div>
+    <div class="insight-card critical">
+      <h4>Business Critical — Devices Only</h4>
+      <p>All 15 Business Critical / Phone Impacting tickets are Devices issues. Median 39.5 hrs and P90 9.6 days — far slower than the team median. 1 is still open (#5973 Collins street).</p>
+    </div>
+    <div class="insight-card warning">
+      <h4>A Few Tickets Drive the Hours</h4>
+      <p>11 tickets ran past 12.5 days and hold 35.3% of all resolution hours. The longest are #5769 Dentists Of Ivanhoe (New Config, 26.2 days) and #5703 Elevate dental (Network Issue, 25.2 days). See the Long-Tail table on the Workload tab.</p>
+    </div>
+  </div>
+
+  <div class="grid-60-40">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Weekly Ticket Volume &amp; Open Backlog Trend</div>
+      <div class="chart-wrap"><canvas id="weeklyChart"></canvas></div>
+      <p style="font-size:11px;color:var(--gray-500);margin-top:8px;">Weeks run Monday to Sunday; 1 Nov (a Sunday) and 30 Nov are shown as partial weeks. Open backlog is shown by the week the ticket was created.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Workload by Bucket</div>
+      <div class="chart-wrap"><canvas id="bucketDonut"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Open Tickets — 18 as of 7 Dec 2026</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Ticket</th><th>Organisation</th><th>Owner</th><th>Status</th><th>Category</th><th>Feature</th><th style="text-align:right">Created</th><th style="text-align:right">Age</th></tr></thead>
+        <tbody id="openTableBody"></tbody>
+      </table>
+    </div>
+    <p class="note-sm" style="margin-top:12px;margin-bottom:0;">Includes Pending and On Hold tickets. A dash means the field hasn't been set yet.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Bucket Summary — Volume, Backlog &amp; Resolution Time</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bucket</th>
+            <th style="text-align:right">Tickets</th><th style="text-align:right">Closed</th><th style="text-align:right">Open</th>
+            <th style="text-align:right">Backlog %</th><th style="text-align:right">Ticket Share</th><th style="text-align:right">Time Share</th>
+            <th style="text-align:right">Median Res</th><th style="text-align:right">P90 Res</th>
+          </tr>
+        </thead>
+        <tbody id="bucketTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Bucket Breakdown by Agent</div>
+    <p class="note-sm">Real Issue / Incident is the closest thing to "problem-solving" work in this classification — actual faults, errors and device issues. How-to / Clarification / Training is guidance and clarification rather than a fault to fix. Team-wide this month: <strong>69 problem-solving tickets vs. 45 how-to tickets</strong> (1.5 problem-solving tickets for every how-to ticket) — real faults outnumber guidance requests for Elsaba (35 vs. 9) and Advaith (28 vs. 15); Nikhil's mix is the reverse (6 vs. 21).</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th style="text-align:right">Config/Admin</th>
+            <th style="text-align:right">Real Issue/Incident</th>
+            <th style="text-align:right">Business Critical</th>
+            <th style="text-align:right">How-to/Clarification</th>
+            <th style="text-align:right">Product/Commercial</th>
+            <th style="text-align:right">Unclassified</th>
+            <th style="text-align:right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="bucketAgentTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ AGENTS ══════════════════ -->
+<section id="tab-agents" class="section">
+
+  <div class="insight-grid">
+    <div class="insight-card info">
+      <h4>Elsaba Jojo — Highest Volume</h4>
+      <p>132 tickets (47.5%), the most on the team, with a median of 4.8 hrs. 72% of her configuration tickets close the same day and she handled 37 of the 62 Holiday Calendar requests. Her Business Critical tickets are slow (median 2.8 days across 7) — worth a review. 8 still open.</p>
+    </div>
+    <div class="insight-card warning">
+      <h4>Advaith — Longest Tail, Most Aged Backlog</h4>
+      <p>104 tickets (37.4%), median 7.3 hrs and the longest P90 on the team (8.2 days). 9 still open — 6 of them older than 14 days, and 5 On Hold. He also carries all 10 New Config requests and 10 of 14 Enquiries.</p>
+    </div>
+    <div class="insight-card info">
+      <h4>Nikhil S Nair — Fastest and Cleanest</h4>
+      <p>42 tickets, median 3.7 hrs and the lowest P90 (4.1 days). Only 1 still open. His mix leans to how-to and clarification work (21 of 42).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Agent Performance — All Metrics</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th style="text-align:right">Tickets</th><th style="text-align:right">Closed</th><th style="text-align:right">Open</th>
+            <th style="text-align:right">Backlog %</th><th style="text-align:right">Bus. Critical</th><th style="text-align:right">BC %</th>
+            <th style="text-align:right">Median Res</th><th style="text-align:right">Avg Res</th><th style="text-align:right">P90 Res</th>
+            <th style="text-align:right">Time Share</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="agentTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Median Resolution Hours by Bucket &amp; Agent</div>
+    <p class="note-sm">Shows where each agent's time goes by type of work. Cells above 20 hrs are flagged amber, above 50 hrs red. Durations of 48 hrs or more are shown in days.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Agent</th>
+          <th style="text-align:right">Config/Admin</th><th style="text-align:right">Real Issue/Incident</th><th style="text-align:right">Business Critical</th>
+          <th style="text-align:right">How-to/Clarification</th><th style="text-align:right">Unclassified</th><th style="text-align:right">Product/Commercial</th>
+        </tr></thead>
+        <tbody id="agentBucketMedBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Tickets Handled per Agent</div>
+      <div class="chart-wrap-tall"><canvas id="agentVolumeChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Backlog Rate by Agent (%)</div>
+      <div class="chart-wrap-tall"><canvas id="agentBacklogChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Median Resolution Hours by Agent</div>
+      <div class="chart-wrap-tall"><canvas id="agentMedianChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Business Critical Rate by Agent (%)</div>
+      <div class="chart-wrap-tall"><canvas id="agentCriticalChart"></canvas></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ ACCOUNTS ══════════════════ -->
+<section id="tab-accounts" class="section">
+
+  <div class="insight-grid">
+    <div class="insight-card info">
+      <h4>Backlog Spread Across 15 Practices</h4>
+      <p>The 18 open tickets sit across 15 practices. Aesthetik Dental, A2Z Dental and Centre for Prosthodontics have 2 each; every other practice has 1. Small organisations read as high backlog % on a single open ticket.</p>
+    </div>
+    <div class="insight-card warning">
+      <h4>Long-Tail Organisations</h4>
+      <p><strong>Islington Dental</strong> (3 tickets) has a median of 16.1 days, with two tickets over 16 days. <strong>Burnside Dental</strong> (4 tickets, median 6.7 days) and <strong>Elevate dental</strong> (1 ticket, 25.2 days) also carry long resolution times.</p>
+    </div>
+    <div class="insight-card info">
+      <h4>Top Organisations Resolve Fast</h4>
+      <p>Aesthetik Dental leads with 19 tickets at an 8.0-hr median. Dentist 4 Chickens (16, 4.9-hr median), Affordable Dental (14, 1.3-hr) and FDW (12, 0.8-hr) follow.</p>
+    </div>
+  </div>
+
+  <div class="grid-55-45">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Top 15 Organisations by Ticket Volume</div>
+      <div class="chart-wrap-tall" style="height:400px;"><canvas id="accountVolumeChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Backlog Rate — Organisations with Open Tickets</div>
+      <div style="padding-top:4px;" id="accountBacklogBars"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Organisation Risk Table — Top 20 by Volume</div>
+    <p class="note-sm">Excludes the 4 tickets with no Organisation assigned (all solved).</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Organisation</th>
+            <th style="text-align:right">Tickets</th><th style="text-align:right">Open</th>
+            <th style="text-align:right">Bus. Critical</th><th style="text-align:right">Backlog %</th>
+            <th style="text-align:right">Median Res</th><th style="text-align:right">Avg Res</th><th style="text-align:right">P90 Res</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody id="accountTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ WORKLOAD ══════════════════ -->
+<section id="tab-workload" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Long-Tail Tickets — Resolved After More Than 12.5 Days (300 hrs)</div>
+    <p class="note-sm">These 11 tickets are 4% of solved tickets but 35.3% of all resolution hours this month.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Ticket</th><th>Organisation</th><th>Owner</th><th>Bucket</th><th>Category</th><th>Feature</th><th style="text-align:right">Resolution</th></tr></thead>
+        <tbody id="longTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Top 12 Categories by Volume</div>
+      <div class="chart-wrap-tall"><canvas id="requestTypeChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Top 12 Features by Volume</div>
+      <div class="chart-wrap-tall"><canvas id="featureChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Category Detail — Volume, Backlog &amp; Resolution</div>
+    <p class="note-sm">The November report has no detailed Support Request Type field, so Zendesk Category is used here instead. Configuration Rework is a new category this month and is counted as Configuration / Admin Service.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th style="text-align:right">Tickets</th><th style="text-align:right">Open</th>
+            <th style="text-align:right">Backlog %</th><th style="text-align:right">Median Res</th><th style="text-align:right">P90 Res</th><th style="text-align:right">Time Share</th>
+          </tr>
+        </thead>
+        <tbody id="srtTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Feature Detail — Top 20</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th style="text-align:right">Tickets</th><th style="text-align:right">Open</th><th style="text-align:right">Median Res</th><th style="text-align:right">P90 Res</th></tr></thead>
+          <tbody id="featureTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Ticket Type</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Type</th><th style="text-align:right">Tickets</th><th style="text-align:right">Open</th><th style="text-align:right">Median Res</th><th style="text-align:right">P90 Res</th></tr></thead>
+          <tbody id="ttypeTableBody"></tbody>
+        </table>
+      </div>
+      <p class="note-sm" style="margin-top:14px;margin-bottom:0;">Tasks and Incidents close fastest (medians 4.2 and 7.1 hrs). Problems and Questions take longer (21.7 and 20.4 hrs), and Problem tickets have the longest tail — P90 of 12.7 days vs. 5.9 days for Tasks.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ GAPS & ACTIONS ══════════════════ -->
+<section id="tab-gaps" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Recommended Operating Actions — December 2026</div>
+    <ul class="action-list">
+      <li><div class="action-num amber">1</div><div class="action-text"><strong>Clear the Aged Backlog</strong>
+        <p>9 open tickets are older than 14 days (6 On Hold, 3 Pending) — 6 sit with Advaith. Review every On Hold ticket for a next step and owner, starting with #5610 Aesthetik Dental and #5617 Norlane Dental (35 days each) and #5754 Cockatoo dental (27 days).</p></div></li>
+      <li><div class="action-num amber">2</div><div class="action-text"><strong>Business Critical &amp; Devices</strong>
+        <p>All 15 Business Critical tickets were device issues, with a median of 39.5 hrs and #5701 Dental Care MT Eilza taking 12.9 days. Review any device ticket open longer than 1 day and confirm the escalation path.</p></div></li>
+      <li><div class="action-num amber">3</div><div class="action-text"><strong>Close Out Classification Gaps</strong>
+        <p>4 tickets were solved without an Organisation (#5670, #5751, #5830, #5833) and 1 without a Ticket type (#5832). #5996 and #5997 are still open with no Category or Feature. Make these fields mandatory before a ticket can be solved.</p></div></li>
+      <li><div class="action-num">4</div><div class="action-text"><strong>Pilot Holiday Calendar Self-Serve</strong>
+        <p>Holiday Calendar is 62 tickets (22.3%). With Agent setup (43) and Agent App (29), these three features are 134 tickets — 48.2% of November volume.</p></div></li>
+      <li><div class="action-num">5</div><div class="action-text"><strong>Rebalance Setup Work</strong>
+        <p>Advaith handled all 10 New Config requests and 4 of 5 Configuration Rework tickets; New Config has a 16.1 hrs median and a P90 of 16.1 days. Spreading setup work across the team would reduce single-person dependency.</p></div></li>
+      <li><div class="action-num">6</div><div class="action-text"><strong>Integration Tickets</strong>
+        <p>Integration tickets have a 7.9 days median. #5617 Norlane Dental and #5863 Voicestack AU are still On Hold, and #5866 Berwick Dental took 12.5 days. Agree an owner and escalation path for third-party waits.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+      <div class="card-title"><span class="dot"></span>Channel Split</div>
+      <table>
+        <thead><tr><th>Channel</th><th style="text-align:right">Tickets</th><th style="text-align:right">Share</th></tr></thead>
+        <tbody id="channelTableBody"></tbody>
+      </table>
+    </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>How to Read This Dashboard</div>
+    <div class="tbl-wrap">
+      <table>
+        <tbody>
+          <tr><td class="name">Resolution time</td><td>Elapsed time from ticket created to solved, including nights, weekends and time waiting on the customer — not agent effort hours. Shown in hours below 48 hrs and in days from 48 hrs.</td></tr>
+          <tr><td class="name">Median</td><td>The typical ticket: half resolved faster, half slower. Not affected by a few very long tickets.</td></tr>
+          <tr><td class="name">P90</td><td>90% of tickets were resolved within this time. Shows how long the slowest tickets take.</td></tr>
+          <tr><td class="name">Backlog %</td><td>Share of tickets still Open, Pending or On Hold at the time of the data.</td></tr>
+          <tr><td class="name">Time share</td><td>Share of all resolution hours that a bucket, agent or category accounts for.</td></tr>
+          <tr><td class="name">Configuration / Admin Service</td><td>Setup and change requests — holiday calendars, users, agents, call flows.</td></tr>
+          <tr><td class="name">Real Issue / Incident</td><td>Actual faults or errors that need fixing.</td></tr>
+          <tr><td class="name">Business Critical / Phone Impacting</td><td>Issues stopping or degrading the practice's phones — the severity measure in place of priority. Assigned from Category / Feature and phone-impacting words in the ticket subject (e.g. not ringing, no service, offline).</td></tr>
+          <tr><td class="name">How-to / Clarification / Training</td><td>Guidance and questions rather than a fault to fix.</td></tr>
+          <tr><td class="name">Product / Commercial / Internal</td><td>Integrations, feature requests, billing and internal tickets.</td></tr>
+          <tr><td class="name">Unclassified / Data Gap</td><td>No Category set.</td></tr>
+          <tr><td class="name">Agent status</td><td><strong>Action Needed</strong>: median over 24 hrs or backlog over 20%. <strong>Monitor</strong>: median over 8 hrs, P90 over 7 days, or backlog over 10%. Otherwise <strong>On Track</strong>.</td></tr>
+          <tr><td class="name">Organisation risk</td><td><strong>High</strong>: backlog over 30%. <strong>Med</strong>: backlog over 8% or P90 over 7 days. Otherwise <strong>Low</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Note:</span>
+    <span>Resolution hours are elapsed time from ticket created timestamp to solved timestamp — not agent effort hours. The 18 unsolved tickets are excluded from resolution calculations. Configuration Rework (new this month) is counted as Configuration / Admin Service. Source: AU Support Leadership Dashboard – November (VoiceStack brand), 278 tickets created 1&ndash;30 Nov 2026, one row per ticket.</span>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+const VS='#4A3CE1',VS50='#A49DF0',RED='#EF4444',AMB='#F59E0B',GRN='#10B981';
+const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const GRID=cssVar('--grid')||'#F3F4F6';
+
+function switchTab(name, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  try { sessionStorage.setItem('novtab', name); } catch(e) {}
+}
+
+// ─── DATA (computed from the AU Support Leadership Dashboard – November) ──────────────────────
+const openData = [{"id": 5610, "org": "Aesthetik Dental", "owner": "Advaith", "status": "On Hold", "cat": "Incident/Error", "feat": "Agent App", "created": "2 Nov", "age": 35}, {"id": 5617, "org": "Norlane Dental", "owner": "Advaith", "status": "On Hold", "cat": "Integration", "feat": "Integrations", "created": "2 Nov", "age": 35}, {"id": 5754, "org": "Cockatoo dental", "owner": "Advaith", "status": "On Hold", "cat": "Incident/Error", "feat": "Agent", "created": "10 Nov", "age": 27}, {"id": 5862, "org": "Juric Group", "owner": "Advaith", "status": "Pending", "cat": "Service Request", "feat": "Holiday Calendar", "created": "17 Nov", "age": 20}, {"id": 5863, "org": "Voicestack AU", "owner": "Advaith", "status": "On Hold", "cat": "Integration", "feat": "Integrations", "created": "17 Nov", "age": 20}, {"id": 5865, "org": "A2Z Dental", "owner": "Elsaba Jojo", "status": "On Hold", "cat": "Service Request", "feat": "Call Logs", "created": "17 Nov", "age": 20}, {"id": 5884, "org": "Vogue Dental", "owner": "Nikhil S Nair", "status": "Pending", "cat": "Enquiry", "feat": "Msg Phone Numbers", "created": "19 Nov", "age": 18}, {"id": 5912, "org": "Centre for Prosthodontics", "owner": "Elsaba Jojo", "status": "On Hold", "cat": "Service Request", "feat": "Holiday Calendar", "created": "20 Nov", "age": 17}, {"id": 5931, "org": "Renwick Dental", "owner": "Advaith", "status": "Pending", "cat": "Incident/Error", "feat": "Call Logs", "created": "23 Nov", "age": 14}, {"id": 5957, "org": "A2Z Dental", "owner": "Advaith", "status": "On Hold", "cat": "Incident/Error", "feat": "Missed Calls", "created": "25 Nov", "age": 12}, {"id": 5962, "org": "Dentist 4 Chickens", "owner": "Elsaba Jojo", "status": "Pending", "cat": "Service Request", "feat": "Holiday Calendar", "created": "26 Nov", "age": 11}, {"id": 5963, "org": "Matestreet dental clinic", "owner": "Elsaba Jojo", "status": "Pending", "cat": "Device", "feat": "Devices", "created": "26 Nov", "age": 11}, {"id": 5973, "org": "Collins street", "owner": "Elsaba Jojo", "status": "Pending", "cat": "Device", "feat": "Devices", "created": "26 Nov", "age": 11}, {"id": 5988, "org": "Aesthetik Dental", "owner": "Elsaba Jojo", "status": "Pending", "cat": "Incident/Error", "feat": "Call Logs", "created": "27 Nov", "age": 10}, {"id": 5996, "org": "Today's Dentistry", "owner": "Advaith", "status": "Open", "cat": "\u2014", "feat": "\u2014", "created": "29 Nov", "age": 8}, {"id": 5997, "org": "Goodsmile", "owner": "Advaith", "status": "Open", "cat": "\u2014", "feat": "\u2014", "created": "29 Nov", "age": 8}, {"id": 6005, "org": "Centre for Prosthodontics", "owner": "Elsaba Jojo", "status": "Pending", "cat": "Service Request", "feat": "Agent", "created": "30 Nov", "age": 7}, {"id": 6007, "org": "Great Alpine Dental", "owner": "Elsaba Jojo", "status": "Pending", "cat": "Incident/Error", "feat": "Call Logs", "created": "30 Nov", "age": 7}];
+const longData = [{"id": 5769, "org": "Dentists Of Ivanhoe", "owner": "Advaith", "bucket": "Configuration / Admin Service", "cat": "New Config request", "feat": "Devices", "days": 26.2}, {"id": 5703, "org": "Elevate dental", "owner": "Elsaba Jojo", "bucket": "Real Issue / Incident", "cat": "Incident/Error", "feat": "Network Issue", "days": 25.2}, {"id": 5739, "org": "Dentist 4 Chickens", "owner": "Elsaba Jojo", "bucket": "Real Issue / Incident", "cat": "Incident/Error", "feat": "Contacts", "days": 20.4}, {"id": 5750, "org": "Burnside Dental", "owner": "Elsaba Jojo", "bucket": "Real Issue / Incident", "cat": "Incident/Error", "feat": "Call Logs", "days": 20.3}, {"id": 5851, "org": "Islington Dental", "owner": "Advaith", "bucket": "How-to / Clarification / Training", "cat": "Enquiry", "feat": "Phone Numbers", "days": 20.2}, {"id": 5891, "org": "Thornbury Family Dental", "owner": "Advaith", "bucket": "Real Issue / Incident", "cat": "Incident/Error", "feat": "Agent App", "days": 18.2}, {"id": 5850, "org": "Islington Dental", "owner": "Advaith", "bucket": "Configuration / Admin Service", "cat": "Service Request", "feat": "Configuration", "days": 16.1}, {"id": 5800, "org": "My Implant Dentist", "owner": "Advaith", "bucket": "Configuration / Admin Service", "cat": "New Config request", "feat": "Agent", "days": 15.0}, {"id": 5892, "org": "Harris Dental Boutique", "owner": "Advaith", "bucket": "Configuration / Admin Service", "cat": "User setup & Access", "feat": "Agent", "days": 14.0}, {"id": 5701, "org": "Dental Care MT Eilza", "owner": "Elsaba Jojo", "bucket": "Business Critical / Phone Impacting", "cat": "Incident/Error", "feat": "Devices", "days": 12.9}, {"id": 5866, "org": "Berwick Dental Clinic and Surgery", "owner": "Elsaba Jojo", "bucket": "Product / Commercial / Internal", "cat": "Integration", "feat": "Integrations", "days": 12.5}];
+const agentData = [{"name": "Elsaba Jojo", "tickets": 132, "closed": 124, "open": 8, "backlog": 6.1, "bc": 7, "bcRate": 5.3, "medRes": 4.8, "avgRes": 51.7, "p90Res": 167.0, "totRes": 6413, "timeShare": 47.0, "share": 47.5}, {"name": "Advaith", "tickets": 104, "closed": 95, "open": 9, "backlog": 8.7, "bc": 6, "bcRate": 5.8, "medRes": 7.3, "avgRes": 63.1, "p90Res": 195.6, "totRes": 5993, "timeShare": 43.9, "share": 37.4}, {"name": "Nikhil S Nair", "tickets": 42, "closed": 41, "open": 1, "backlog": 2.4, "bc": 2, "bcRate": 4.8, "medRes": 3.7, "avgRes": 30.3, "p90Res": 97.9, "totRes": 1243, "timeShare": 9.1, "share": 15.1}];
+const accountData = [{"name": "Aesthetik Dental", "tickets": 19, "closed": 17, "open": 2, "backlog": 10.5, "bc": 0, "bcRate": 0.0, "medRes": 8.0, "avgRes": 42.8, "p90Res": 165.9, "totRes": 728, "timeShare": 5.3, "share": 6.8}, {"name": "Dentist 4 Chickens", "tickets": 16, "closed": 15, "open": 1, "backlog": 6.2, "bc": 1, "bcRate": 6.2, "medRes": 4.9, "avgRes": 56.6, "p90Res": 177.6, "totRes": 849, "timeShare": 6.2, "share": 5.8}, {"name": "Affordable Dental", "tickets": 14, "closed": 14, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 1.3, "avgRes": 4.6, "p90Res": 4.6, "totRes": 64, "timeShare": 0.5, "share": 5.0}, {"name": "FDW", "tickets": 12, "closed": 12, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 0.8, "avgRes": 5.8, "p90Res": 7.2, "totRes": 70, "timeShare": 0.5, "share": 4.3}, {"name": "My Implant Dentist", "tickets": 11, "closed": 11, "open": 0, "backlog": 0.0, "bc": 2, "bcRate": 18.2, "medRes": 4.9, "avgRes": 52.9, "p90Res": 102.1, "totRes": 582, "timeShare": 4.3, "share": 4.0}, {"name": "T&C", "tickets": 11, "closed": 11, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.6, "avgRes": 36.1, "p90Res": 128.4, "totRes": 397, "timeShare": 2.9, "share": 4.0}, {"name": "Juric Group", "tickets": 9, "closed": 8, "open": 1, "backlog": 11.1, "bc": 0, "bcRate": 0.0, "medRes": 23.0, "avgRes": 37.1, "p90Res": 103.9, "totRes": 297, "timeShare": 2.2, "share": 3.2}, {"name": "Glenroy smiles dental", "tickets": 8, "closed": 8, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.6, "avgRes": 28.0, "p90Res": 93.7, "totRes": 224, "timeShare": 1.6, "share": 2.9}, {"name": "Ipswich dental", "tickets": 8, "closed": 8, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 1.6, "avgRes": 1.9, "p90Res": 3.0, "totRes": 15, "timeShare": 0.1, "share": 2.9}, {"name": "Matestreet dental clinic", "tickets": 7, "closed": 6, "open": 1, "backlog": 14.3, "bc": 0, "bcRate": 0.0, "medRes": 15.9, "avgRes": 30.7, "p90Res": 74.9, "totRes": 184, "timeShare": 1.3, "share": 2.5}, {"name": "Incredible Smiles", "tickets": 6, "closed": 6, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.2, "avgRes": 9.3, "p90Res": 22.9, "totRes": 56, "timeShare": 0.4, "share": 2.2}, {"name": "North Rocky Dental", "tickets": 6, "closed": 6, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.5, "avgRes": 15.5, "p90Res": 42.1, "totRes": 93, "timeShare": 0.7, "share": 2.2}, {"name": "Smile Works Dental", "tickets": 6, "closed": 6, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 2.3, "avgRes": 14.2, "p90Res": 39.7, "totRes": 85, "timeShare": 0.6, "share": 2.2}, {"name": "A2Z Dental", "tickets": 5, "closed": 3, "open": 2, "backlog": 40.0, "bc": 0, "bcRate": 0.0, "medRes": 4.3, "avgRes": 51.3, "p90Res": 117.6, "totRes": 154, "timeShare": 1.1, "share": 1.8}, {"name": "Delight Dental Spa", "tickets": 5, "closed": 5, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.2, "avgRes": 35.9, "p90Res": 104.1, "totRes": 179, "timeShare": 1.3, "share": 1.8}, {"name": "Goodsmile", "tickets": 5, "closed": 4, "open": 1, "backlog": 20.0, "bc": 1, "bcRate": 20.0, "medRes": 28.9, "avgRes": 86.6, "p90Res": 215.0, "totRes": 347, "timeShare": 2.5, "share": 1.8}, {"name": "Green Door Dental", "tickets": 5, "closed": 5, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 103.0, "avgRes": 81.1, "p90Res": 130.1, "totRes": 406, "timeShare": 3.0, "share": 1.8}, {"name": "Burnside Dental", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 25.0, "medRes": 160.0, "avgRes": 202.1, "p90Res": 421.9, "totRes": 808, "timeShare": 5.9, "share": 1.4}, {"name": "Nextsmile", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 106.2, "avgRes": 101.1, "p90Res": 189.9, "totRes": 404, "timeShare": 3.0, "share": 1.4}, {"name": "Paynesville Dental Centre", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 19.2, "avgRes": 27.7, "p90Res": 60.6, "totRes": 111, "timeShare": 0.8, "share": 1.4}, {"name": "Prakhyadental", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 29.7, "avgRes": 35.4, "p90Res": 73.0, "totRes": 142, "timeShare": 1.0, "share": 1.4}, {"name": "Voicestack AU", "tickets": 4, "closed": 3, "open": 1, "backlog": 25.0, "bc": 0, "bcRate": 0.0, "medRes": 1.9, "avgRes": 84.0, "p90Res": 199.3, "totRes": 252, "timeShare": 1.8, "share": 1.4}, {"name": "Bluffpointdental", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 20.8, "avgRes": 61.0, "p90Res": 134.0, "totRes": 183, "timeShare": 1.3, "share": 1.1}, {"name": "CND", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 192.5, "avgRes": 129.4, "p90Res": 194.3, "totRes": 388, "timeShare": 2.8, "share": 1.1}, {"name": "Dentists Of Ivanhoe", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 18.8, "avgRes": 217.3, "p90Res": 506.4, "totRes": 652, "timeShare": 4.8, "share": 1.1}, {"name": "Diamond Smiles Dental", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 17.2, "avgRes": 28.9, "p90Res": 58.2, "totRes": 87, "timeShare": 0.6, "share": 1.1}, {"name": "Glenroy Dental Group", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 6.1, "avgRes": 12.9, "p90Res": 26.2, "totRes": 39, "timeShare": 0.3, "share": 1.1}, {"name": "Great Alpine Dental", "tickets": 3, "closed": 2, "open": 1, "backlog": 33.3, "bc": 0, "bcRate": 0.0, "medRes": 15.2, "avgRes": 15.2, "p90Res": 22.1, "totRes": 30, "timeShare": 0.2, "share": 1.1}, {"name": "Islington Dental", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 385.9, "avgRes": 386.1, "p90Res": 465.2, "totRes": 1158, "timeShare": 8.5, "share": 1.1}, {"name": "Launceston Dental", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 7.0, "avgRes": 7.3, "p90Res": 10.1, "totRes": 22, "timeShare": 0.2, "share": 1.1}, {"name": "Norlane Dental", "tickets": 3, "closed": 2, "open": 1, "backlog": 33.3, "bc": 0, "bcRate": 0.0, "medRes": 4.3, "avgRes": 4.3, "p90Res": 4.3, "totRes": 9, "timeShare": 0.1, "share": 1.1}, {"name": "The Point Dental", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.2, "avgRes": 20.6, "p90Res": 44.4, "totRes": 62, "timeShare": 0.5, "share": 1.1}, {"name": "The smile designer", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 17.5, "avgRes": 13.7, "p90Res": 18.0, "totRes": 41, "timeShare": 0.3, "share": 1.1}, {"name": "Thornbury Family Dental", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 97.6, "avgRes": 179.2, "p90Res": 368.8, "totRes": 538, "timeShare": 3.9, "share": 1.1}, {"name": "Centre for Prosthodontics", "tickets": 2, "closed": 0, "open": 2, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.7}, {"name": "Cotton Tree Dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 50.0, "medRes": 181.6, "avgRes": 181.6, "p90Res": 271.5, "totRes": 363, "timeShare": 2.7, "share": 0.7}, {"name": "Dental Couture", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 15.5, "avgRes": 15.5, "p90Res": 27.3, "totRes": 31, "timeShare": 0.2, "share": 0.7}, {"name": "Dntlcode", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 123.9, "avgRes": 123.9, "p90Res": 127.0, "totRes": 248, "timeShare": 1.8, "share": 0.7}, {"name": "First Choice Dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 0.6, "avgRes": 0.6, "p90Res": 0.7, "totRes": 1, "timeShare": 0.0, "share": 0.7}, {"name": "Glenside Dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.1, "avgRes": 3.1, "p90Res": 4.9, "totRes": 6, "timeShare": 0.0, "share": 0.7}, {"name": "Mediboost", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 134.5, "avgRes": 134.5, "p90Res": 236.7, "totRes": 269, "timeShare": 2.0, "share": 0.7}, {"name": "Nest Dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.5, "avgRes": 4.5, "p90Res": 4.8, "totRes": 9, "timeShare": 0.1, "share": 0.7}, {"name": "New Gisborne ( Dental House )", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 50.0, "medRes": 1.7, "avgRes": 1.7, "p90Res": 2.4, "totRes": 3, "timeShare": 0.0, "share": 0.7}, {"name": "Precision dental care", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 15.1, "avgRes": 15.1, "p90Res": 26.6, "totRes": 30, "timeShare": 0.2, "share": 0.7}, {"name": "Renwick", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 23.5, "avgRes": 23.5, "p90Res": 24.0, "totRes": 47, "timeShare": 0.3, "share": 0.7}, {"name": "Renwick Dental", "tickets": 2, "closed": 1, "open": 1, "backlog": 50.0, "bc": 0, "bcRate": 0.0, "medRes": 212.6, "avgRes": 212.6, "p90Res": 212.6, "totRes": 213, "timeShare": 1.6, "share": 0.7}, {"name": "Smiles on Chapel", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.4, "avgRes": 4.4, "p90Res": 5.2, "totRes": 9, "timeShare": 0.1, "share": 0.7}, {"name": "Snowy dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 1.2, "avgRes": 1.2, "p90Res": 1.9, "totRes": 2, "timeShare": 0.0, "share": 0.7}, {"name": "Southern Dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 2.5, "avgRes": 2.5, "p90Res": 4.4, "totRes": 5, "timeShare": 0.0, "share": 0.7}, {"name": "Total Care Dental", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 50.0, "medRes": 19.1, "avgRes": 19.1, "p90Res": 28.5, "totRes": 38, "timeShare": 0.3, "share": 0.7}, {"name": "Varsity Smiles", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 50.0, "medRes": 83.0, "avgRes": 83.0, "p90Res": 89.6, "totRes": 166, "timeShare": 1.2, "share": 0.7}, {"name": "Vogue Dental", "tickets": 2, "closed": 1, "open": 1, "backlog": 50.0, "bc": 0, "bcRate": 0.0, "medRes": 0.7, "avgRes": 0.7, "p90Res": 0.7, "totRes": 1, "timeShare": 0.0, "share": 0.7}, {"name": "Western Periodontics", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 14.0, "avgRes": 14.0, "p90Res": 24.1, "totRes": 28, "timeShare": 0.2, "share": 0.7}, {"name": "Bayview Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 23.8, "avgRes": 23.8, "p90Res": 23.8, "totRes": 24, "timeShare": 0.2, "share": 0.4}, {"name": "Berwick Dental Clinic and Surgery", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 300.1, "avgRes": 300.1, "p90Res": 300.1, "totRes": 300, "timeShare": 2.2, "share": 0.4}, {"name": "Choice Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 43.2, "avgRes": 43.2, "p90Res": 43.2, "totRes": 43, "timeShare": 0.3, "share": 0.4}, {"name": "Clarinda clinic", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 7.7, "avgRes": 7.7, "p90Res": 7.7, "totRes": 8, "timeShare": 0.1, "share": 0.4}, {"name": "Cockatoo dental", "tickets": 1, "closed": 0, "open": 1, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "Collins street", "tickets": 1, "closed": 0, "open": 1, "backlog": 100.0, "bc": 1, "bcRate": 100.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "Delacombe Family Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 0.4, "avgRes": 0.4, "p90Res": 0.4, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "Dental 359", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 100.0, "medRes": 0.3, "avgRes": 0.3, "p90Res": 0.3, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "Dental Care MT Eilza", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 100.0, "medRes": 310.1, "avgRes": 310.1, "p90Res": 310.1, "totRes": 310, "timeShare": 2.3, "share": 0.4}, {"name": "Dental Embassy", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 163.1, "avgRes": 163.1, "p90Res": 163.1, "totRes": 163, "timeShare": 1.2, "share": 0.4}, {"name": "Dentist On Victoria", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 30.4, "avgRes": 30.4, "p90Res": 30.4, "totRes": 30, "timeShare": 0.2, "share": 0.4}, {"name": "Divine Smiles", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 100.0, "medRes": 31.0, "avgRes": 31.0, "p90Res": 31.0, "totRes": 31, "timeShare": 0.2, "share": 0.4}, {"name": "Elevate dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 603.9, "avgRes": 603.9, "p90Res": 603.9, "totRes": 604, "timeShare": 4.4, "share": 0.4}, {"name": "Endeavour Smiles", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 97.9, "avgRes": 97.9, "p90Res": 97.9, "totRes": 98, "timeShare": 0.7, "share": 0.4}, {"name": "Forest Road Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 0.0, "avgRes": 0.0, "p90Res": 0.0, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "Harris Dental Boutique", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 336.9, "avgRes": 336.9, "p90Res": 336.9, "totRes": 337, "timeShare": 2.5, "share": 0.4}, {"name": "Ivanhoe Smiles", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 104.1, "avgRes": 104.1, "p90Res": 104.1, "totRes": 104, "timeShare": 0.8, "share": 0.4}, {"name": "Melton Dental House", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 1, "bcRate": 100.0, "medRes": 64.2, "avgRes": 64.2, "p90Res": 64.2, "totRes": 64, "timeShare": 0.5, "share": 0.4}, {"name": "Oatlands Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 6.6, "avgRes": 6.6, "p90Res": 6.6, "totRes": 7, "timeShare": 0.0, "share": 0.4}, {"name": "Parramatta Green Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 6.6, "avgRes": 6.6, "p90Res": 6.6, "totRes": 7, "timeShare": 0.0, "share": 0.4}, {"name": "Rousehill", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 2.1, "avgRes": 2.1, "p90Res": 2.1, "totRes": 2, "timeShare": 0.0, "share": 0.4}, {"name": "Sea breeze", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 2.3, "avgRes": 2.3, "p90Res": 2.3, "totRes": 2, "timeShare": 0.0, "share": 0.4}, {"name": "Sensational Smiles", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 0.5, "avgRes": 0.5, "p90Res": 0.5, "totRes": 1, "timeShare": 0.0, "share": 0.4}, {"name": "The Grove Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 59.6, "avgRes": 59.6, "p90Res": 59.6, "totRes": 60, "timeShare": 0.4, "share": 0.4}, {"name": "Timeless smile", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 31.3, "avgRes": 31.3, "p90Res": 31.3, "totRes": 31, "timeShare": 0.2, "share": 0.4}, {"name": "Today's Dentistry", "tickets": 1, "closed": 0, "open": 1, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "VIP Dental", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 72.8, "avgRes": 72.8, "p90Res": 72.8, "totRes": 73, "timeShare": 0.5, "share": 0.4}];
+const bucketData = [{"name": "Configuration / Admin Service", "tickets": 140, "closed": 135, "open": 5, "backlog": 3.6, "bc": 0, "bcRate": 0.0, "medRes": 3.8, "avgRes": 40.3, "p90Res": 118.6, "totRes": 5442, "timeShare": 39.9, "share": 50.4}, {"name": "Real Issue / Incident", "tickets": 69, "closed": 62, "open": 7, "backlog": 10.1, "bc": 0, "bcRate": 0.0, "medRes": 7.6, "avgRes": 68.3, "p90Res": 191.8, "totRes": 4237, "timeShare": 31.0, "share": 24.8}, {"name": "Business Critical / Phone Impacting", "tickets": 15, "closed": 14, "open": 1, "backlog": 6.7, "bc": 15, "bcRate": 100.0, "medRes": 39.5, "avgRes": 72.0, "p90Res": 230.4, "totRes": 1008, "timeShare": 7.4, "share": 5.4}, {"name": "How-to / Clarification / Training", "tickets": 45, "closed": 44, "open": 1, "backlog": 2.2, "bc": 0, "bcRate": 0.0, "medRes": 5.1, "avgRes": 49.4, "p90Res": 157.9, "totRes": 2173, "timeShare": 15.9, "share": 16.2}, {"name": "Unclassified / Data Gap", "tickets": 2, "closed": 0, "open": 2, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.7}, {"name": "Product / Commercial / Internal", "tickets": 7, "closed": 5, "open": 2, "backlog": 28.6, "bc": 0, "bcRate": 0.0, "medRes": 190.1, "avgRes": 157.5, "p90Res": 258.5, "totRes": 788, "timeShare": 5.8, "share": 2.5}];
+const categoryData = [{"name": "Service Request", "tickets": 102, "closed": 97, "open": 5, "backlog": 4.9, "bc": 0, "bcRate": 0.0, "medRes": 2.3, "avgRes": 25.3, "p90Res": 64.9, "totRes": 2458, "timeShare": 18.0, "share": 36.7}, {"name": "Incident/Error", "tickets": 74, "closed": 68, "open": 6, "backlog": 8.1, "bc": 10, "bcRate": 13.5, "medRes": 7.6, "avgRes": 73.1, "p90Res": 265.2, "totRes": 4972, "timeShare": 36.4, "share": 26.6}, {"name": "Concern/Clarification", "tickets": 25, "closed": 25, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.6, "avgRes": 32.0, "p90Res": 97.5, "totRes": 799, "timeShare": 5.9, "share": 9.0}, {"name": "User setup & Access", "tickets": 23, "closed": 23, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 7.4, "avgRes": 65.7, "p90Res": 195.7, "totRes": 1512, "timeShare": 11.1, "share": 8.3}, {"name": "Enquiry", "tickets": 14, "closed": 13, "open": 1, "backlog": 7.1, "bc": 0, "bcRate": 0.0, "medRes": 24.1, "avgRes": 71.8, "p90Res": 152.9, "totRes": 934, "timeShare": 6.8, "share": 5.0}, {"name": "Device", "tickets": 10, "closed": 8, "open": 2, "backlog": 20.0, "bc": 5, "bcRate": 50.0, "medRes": 24.5, "avgRes": 34.1, "p90Res": 78.1, "totRes": 273, "timeShare": 2.0, "share": 3.6}, {"name": "New Config request", "tickets": 10, "closed": 10, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 16.1, "avgRes": 112.0, "p90Res": 386.9, "totRes": 1120, "timeShare": 8.2, "share": 3.6}, {"name": "Integration", "tickets": 7, "closed": 5, "open": 2, "backlog": 28.6, "bc": 0, "bcRate": 0.0, "medRes": 190.1, "avgRes": 157.5, "p90Res": 258.5, "totRes": 788, "timeShare": 5.8, "share": 2.5}, {"name": "Configuration Rework", "tickets": 5, "closed": 5, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 23.2, "avgRes": 70.5, "p90Res": 146.5, "totRes": 352, "timeShare": 2.6, "share": 1.8}, {"name": "How to's", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 146.0, "avgRes": 144.7, "p90Res": 258.9, "totRes": 434, "timeShare": 3.2, "share": 1.1}, {"name": "Training/Walkthrough", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 1.5, "avgRes": 2.2, "p90Res": 3.8, "totRes": 7, "timeShare": 0.0, "share": 1.1}, {"name": "(Blank)", "tickets": 2, "closed": 0, "open": 2, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.7}];
+const featureData = [{"name": "Holiday Calendar", "tickets": 62, "closed": 59, "open": 3, "backlog": 4.8, "bc": 0, "bcRate": 0.0, "medRes": 1.1, "avgRes": 6.8, "p90Res": 15.5, "totRes": 401, "timeShare": 2.9, "share": 22.3}, {"name": "Agent", "tickets": 43, "closed": 41, "open": 2, "backlog": 4.7, "bc": 0, "bcRate": 0.0, "medRes": 5.4, "avgRes": 45.3, "p90Res": 96.5, "totRes": 1859, "timeShare": 13.6, "share": 15.5}, {"name": "Agent App", "tickets": 29, "closed": 28, "open": 1, "backlog": 3.4, "bc": 0, "bcRate": 0.0, "medRes": 4.5, "avgRes": 34.3, "p90Res": 85.9, "totRes": 960, "timeShare": 7.0, "share": 10.4}, {"name": "Devices", "tickets": 28, "closed": 26, "open": 2, "backlog": 7.1, "bc": 15, "bcRate": 53.6, "medRes": 37.7, "avgRes": 94.1, "p90Res": 289.7, "totRes": 2446, "timeShare": 17.9, "share": 10.1}, {"name": "Call Logs", "tickets": 17, "closed": 13, "open": 4, "backlog": 23.5, "bc": 0, "bcRate": 0.0, "medRes": 28.1, "avgRes": 94.8, "p90Res": 256.2, "totRes": 1232, "timeShare": 9.0, "share": 6.1}, {"name": "Admin Portal", "tickets": 12, "closed": 12, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 7.6, "avgRes": 39.9, "p90Res": 119.6, "totRes": 479, "timeShare": 3.5, "share": 4.3}, {"name": "Configuration", "tickets": 12, "closed": 12, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.6, "avgRes": 73.5, "p90Res": 274.7, "totRes": 882, "timeShare": 6.5, "share": 4.3}, {"name": "Phone Numbers", "tickets": 11, "closed": 11, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 35.1, "avgRes": 112.2, "p90Res": 248.7, "totRes": 1235, "timeShare": 9.0, "share": 4.0}, {"name": "Missed Calls", "tickets": 10, "closed": 9, "open": 1, "backlog": 10.0, "bc": 0, "bcRate": 0.0, "medRes": 104.1, "avgRes": 88.3, "p90Res": 171.3, "totRes": 794, "timeShare": 5.8, "share": 3.6}, {"name": "Integrations", "tickets": 7, "closed": 5, "open": 2, "backlog": 28.6, "bc": 0, "bcRate": 0.0, "medRes": 190.1, "avgRes": 157.5, "p90Res": 258.5, "totRes": 788, "timeShare": 5.8, "share": 2.5}, {"name": "Phone Tree", "tickets": 7, "closed": 7, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 27.9, "avgRes": 85.4, "p90Res": 196.0, "totRes": 598, "timeShare": 4.4, "share": 2.5}, {"name": "Contacts", "tickets": 5, "closed": 5, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 29.4, "avgRes": 117.8, "p90Res": 315.1, "totRes": 589, "timeShare": 4.3, "share": 1.8}, {"name": "Call Queue", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.7, "avgRes": 8.2, "p90Res": 17.7, "totRes": 33, "timeShare": 0.2, "share": 1.4}, {"name": "Headphones", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 61.9, "avgRes": 67.7, "p90Res": 133.1, "totRes": 271, "timeShare": 2.0, "share": 1.4}, {"name": "Location Mode", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 16.9, "avgRes": 31.5, "p90Res": 73.0, "totRes": 126, "timeShare": 0.9, "share": 1.4}, {"name": "Shared Voice Mailbox", "tickets": 4, "closed": 4, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.2, "avgRes": 8.2, "p90Res": 16.6, "totRes": 33, "timeShare": 0.2, "share": 1.4}, {"name": "Bot Assisted Calls", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 25.2, "avgRes": 26.5, "p90Res": 45.7, "totRes": 79, "timeShare": 0.6, "share": 1.1}, {"name": "Network Issue", "tickets": 3, "closed": 3, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 47.9, "avgRes": 217.8, "p90Res": 492.7, "totRes": 653, "timeShare": 4.8, "share": 1.1}, {"name": "Ring Group", "tickets": 2, "closed": 2, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 1.5, "avgRes": 1.5, "p90Res": 1.8, "totRes": 3, "timeShare": 0.0, "share": 0.7}, {"name": "Call Analytics", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.6, "avgRes": 3.6, "p90Res": 3.6, "totRes": 4, "timeShare": 0.0, "share": 0.4}, {"name": "Call Scoring", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 31.3, "avgRes": 31.3, "p90Res": 31.3, "totRes": 31, "timeShare": 0.2, "share": 0.4}, {"name": "CareStack Query", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 100.8, "avgRes": 100.8, "p90Res": 100.8, "totRes": 101, "timeShare": 0.7, "share": 0.4}, {"name": "Conversation AI", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 20.4, "avgRes": 20.4, "p90Res": 20.4, "totRes": 20, "timeShare": 0.1, "share": 0.4}, {"name": "Extension Takeover", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 22.9, "avgRes": 22.9, "p90Res": 22.9, "totRes": 23, "timeShare": 0.2, "share": 0.4}, {"name": "Fax", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 0.8, "avgRes": 0.8, "p90Res": 0.8, "totRes": 1, "timeShare": 0.0, "share": 0.4}, {"name": "IP Addresses", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 3.4, "avgRes": 3.4, "p90Res": 3.4, "totRes": 3, "timeShare": 0.0, "share": 0.4}, {"name": "Msg Phone Numbers", "tickets": 1, "closed": 0, "open": 1, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.4}, {"name": "Todo", "tickets": 1, "closed": 1, "open": 0, "backlog": 0.0, "bc": 0, "bcRate": 0.0, "medRes": 4.3, "avgRes": 4.3, "p90Res": 4.3, "totRes": 4, "timeShare": 0.0, "share": 0.4}, {"name": "(Blank)", "tickets": 2, "closed": 0, "open": 2, "backlog": 100.0, "bc": 0, "bcRate": 0.0, "medRes": null, "avgRes": null, "p90Res": null, "totRes": 0, "timeShare": 0.0, "share": 0.7}];
+const ttypeData = [{"name": "Task", "tickets": 151, "closed": 143, "open": 8, "backlog": 5.3, "bc": 0, "bcRate": 0.0, "medRes": 4.2, "avgRes": 43.7, "p90Res": 142.3, "totRes": 6253, "timeShare": 45.8, "share": 54.3}, {"name": "Problem", "tickets": 44, "closed": 39, "open": 5, "backlog": 11.4, "bc": 6, "bcRate": 13.6, "medRes": 21.7, "avgRes": 92.5, "p90Res": 305.0, "totRes": 3607, "timeShare": 26.4, "share": 15.8}, {"name": "Incident", "tickets": 42, "closed": 40, "open": 2, "backlog": 4.8, "bc": 9, "bcRate": 21.4, "medRes": 7.1, "avgRes": 41.4, "p90Res": 110.2, "totRes": 1655, "timeShare": 12.1, "share": 15.1}, {"name": "Question", "tickets": 38, "closed": 37, "open": 1, "backlog": 2.6, "bc": 0, "bcRate": 0.0, "medRes": 20.4, "avgRes": 57.7, "p90Res": 166.9, "totRes": 2133, "timeShare": 15.6, "share": 13.7}, {"name": "(Blank)", "tickets": 3, "closed": 1, "open": 2, "backlog": 66.7, "bc": 0, "bcRate": 0.0, "medRes": 0.1, "avgRes": 0.1, "p90Res": 0.1, "totRes": 0, "timeShare": 0.0, "share": 1.1}];
+const monthData = [{"name": "Nov", "tickets": 278, "closed": 260, "open": 18, "backlog": 6.5, "bc": 15, "bcRate": 5.4, "medRes": 5.4, "avgRes": 52.5, "p90Res": 166.7, "totRes": 13649, "timeShare": 100.0, "share": 100.0}];
+const weeklyData = [{"label": "26 Oct", "tickets": 1, "open": 0, "medRes": 10.9}, {"label": "2 Nov", "tickets": 65, "open": 2, "medRes": 8.0}, {"label": "9 Nov", "tickets": 72, "open": 1, "medRes": 3.8}, {"label": "16 Nov", "tickets": 73, "open": 5, "medRes": 6.3}, {"label": "23 Nov", "tickets": 60, "open": 8, "medRes": 3.0}, {"label": "30 Nov", "tickets": 7, "open": 2, "medRes": 21.7}];
+const channelData = [{"name": "Email", "tickets": 115, "pct": 41.4}, {"name": "Voice", "tickets": 85, "pct": 30.6}, {"name": "WhatsApp", "tickets": 34, "pct": 12.2}, {"name": "Chat", "tickets": 23, "pct": 8.3}, {"name": "Web", "tickets": 21, "pct": 7.6}];
+const bucketAgentData = [{"name": "Elsaba Jojo", "Configuration / Admin Service": 79, "Real Issue / Incident": 35, "Business Critical / Phone Impacting": 7, "How-to / Clarification / Training": 9, "Unclassified / Data Gap": 0, "Product / Commercial / Internal": 2, "Total": 132}, {"name": "Advaith", "Configuration / Admin Service": 49, "Real Issue / Incident": 28, "Business Critical / Phone Impacting": 6, "How-to / Clarification / Training": 15, "Unclassified / Data Gap": 2, "Product / Commercial / Internal": 4, "Total": 104}, {"name": "Nikhil S Nair", "Configuration / Admin Service": 12, "Real Issue / Incident": 6, "Business Critical / Phone Impacting": 2, "How-to / Clarification / Training": 21, "Unclassified / Data Gap": 0, "Product / Commercial / Internal": 1, "Total": 42}];
+const agentBucketMed = [{"name": "Elsaba Jojo", "Configuration / Admin Service": 2.6, "Real Issue / Incident": 21.2, "Business Critical / Phone Impacting": 66.8, "How-to / Clarification / Training": 31.3, "Unclassified / Data Gap": null, "Product / Commercial / Internal": 245.1}, {"name": "Advaith", "Configuration / Admin Service": 7.1, "Real Issue / Incident": 6.8, "Business Critical / Phone Impacting": 39.5, "How-to / Clarification / Training": 5.4, "Unclassified / Data Gap": null, "Product / Commercial / Internal": 99.8}, {"name": "Nikhil S Nair", "Configuration / Admin Service": 1.8, "Real Issue / Incident": 6.6, "Business Critical / Phone Impacting": 0.5, "How-to / Clarification / Training": 4.0, "Unclassified / Data Gap": null, "Product / Commercial / Internal": 97.9}];
+const BUCKETS = ["Configuration / Admin Service", "Real Issue / Incident", "Business Critical / Phone Impacting", "How-to / Clarification / Training", "Unclassified / Data Gap", "Product / Commercial / Internal"];
+const MONTH_NAMES = {Jul:'July', Aug:'August', Sep:'September'};
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function pillHtml(val, lo, mid) {
+  if(val === null || val === undefined) return '—';
+  if(val >= mid) return `<span class="pill pill-red">${val}%</span>`;
+  if(val >= lo)  return `<span class="pill pill-amber">${val}%</span>`;
+  return `<span class="pill pill-green">${val}%</span>`;
+}
+function riskHtml(a) {
+  if(a.backlog > 30) return `<span class="pill pill-red">High</span>`;
+  if(a.backlog > 8 || a.p90Res > 168) return `<span class="pill pill-amber">Med</span>`;
+  return `<span class="pill pill-green">Low</span>`;
+}
+function statusHtml(a) {
+  if(a.medRes === null) return `<span class="pill pill-gray">No data</span>`;
+  if(a.medRes > 24 || a.backlog > 20) return `<span class="pill pill-red">Action Needed</span>`;
+  if(a.medRes > 8 || a.p90Res > 168 || a.backlog > 10) return `<span class="pill pill-amber">Monitor</span>`;
+  return `<span class="pill pill-green">On Track</span>`;
+}
+function dur(v) { return v < 48 ? Number(v).toFixed(1)+'h' : (v/24).toFixed(1)+'d'; }
+function fmt(v) { return v === null || v === undefined ? '—' : dur(v); }
+function hrsCell(v) {
+  if(v === null || v === undefined) return '<td class="num">—</td>';
+  const st = v > 50 ? 'style="color:var(--red);font-weight:700;"' : v > 20 ? 'style="color:#B45309;font-weight:600;"' : '';
+  return `<td class="num" ${st}>${dur(v)}</td>`;
+}
+function buildProgressBars(id, rows, maxVal) {
+  const el = document.getElementById(id);
+  el.innerHTML = rows.map(r => {
+    const pct = Math.min(r.value / maxVal * 100, 100);
+    const cls = r.value >= 30 ? 'red' : r.value >= 10 ? 'amber' : '';
+    return `<div class="progress-row">
+      <div class="progress-label" title="${r.label}">${r.label}</div>
+      <div class="progress-bar-wrap"><div class="progress-bar ${cls}" style="width:${pct}%"></div></div>
+      <div class="progress-val">${r.value}%</div>
+    </div>`;
+  }).join('');
+}
+const fill = (id, rows) => document.getElementById(id).innerHTML = rows.join('');
+
+// ─── TABLES ──────────────────────────────────────────────────────────────────
+
+fill('bucketTableBody', bucketData.map(b => `<tr>
+  <td class="name">${b.name}</td>
+  <td class="num">${b.tickets}</td><td class="num">${b.closed}</td><td class="num">${b.open}</td>
+  <td class="num">${pillHtml(b.backlog,10,25)}</td>
+  <td class="num"><span class="pill pill-violet">${b.share}%</span></td>
+  <td class="num"><span class="pill pill-violet">${b.timeShare}%</span></td>
+  ${hrsCell(b.medRes)}<td class="num">${fmt(b.p90Res)}</td>
+</tr>`));
+
+fill('bucketAgentTableBody', bucketAgentData.map(a => `<tr>
+  <td class="name">${a.name}</td>
+  <td class="num">${a['Configuration / Admin Service']}</td>
+  <td class="num">${a['Real Issue / Incident']}</td>
+  <td class="num">${a['Business Critical / Phone Impacting']}</td>
+  <td class="num">${a['How-to / Clarification / Training']}</td>
+  <td class="num">${a['Product / Commercial / Internal']}</td>
+  <td class="num">${a['Unclassified / Data Gap']}</td>
+  <td class="num" style="font-weight:700;">${a.Total}</td>
+</tr>`));
+
+fill('agentTableBody', agentData.map(a => `<tr>
+  <td class="name">${a.name}</td>
+  <td class="num">${a.tickets}</td><td class="num">${a.closed}</td><td class="num">${a.open}</td>
+  <td class="num">${pillHtml(a.backlog,2,10)}</td>
+  <td class="num">${a.bc}</td>
+  <td class="num">${pillHtml(a.bcRate,10,20)}</td>
+  ${hrsCell(a.medRes)}
+  <td class="num">${fmt(a.avgRes)}</td><td class="num">${fmt(a.p90Res)}</td>
+  <td class="num">${a.timeShare}%</td>
+  <td>${statusHtml(a)}</td>
+</tr>`));
+
+fill('openTableBody', openData.map(t => `<tr>
+  <td class="name">#${t.id}</td><td>${t.org}</td><td>${t.owner}</td>
+  <td><span class="pill ${t.status==='Open'?'pill-red':'pill-amber'}">${t.status}</span></td>
+  <td>${t.cat}</td><td>${t.feat}</td><td class="num">${t.created}</td>
+  <td class="num">${t.age.toFixed(1)} days</td>
+</tr>`));
+fill('longTableBody', longData.map(t => `<tr>
+  <td class="name">#${t.id}</td><td>${t.org}</td><td>${t.owner}</td><td>${t.bucket}</td>
+  <td>${t.cat}</td><td>${t.feat}</td>
+  <td class="num" style="color:var(--red);font-weight:700;">${t.days.toFixed(1)} days</td>
+</tr>`));
+const MED_COLS=['Configuration / Admin Service','Real Issue / Incident','Business Critical / Phone Impacting','How-to / Clarification / Training','Unclassified / Data Gap','Product / Commercial / Internal'];
+fill('agentBucketMedBody', agentBucketMed.map(a => `<tr><td class="name">${a.name}</td>${MED_COLS.map(c=>hrsCell(a[c])).join('')}</tr>`));
+
+fill('accountTableBody', accountData.slice(0,20).map(a => `<tr>
+  <td class="name">${a.name}</td>
+  <td class="num">${a.tickets}</td><td class="num">${a.open}</td>
+  <td class="num">${a.bc}</td>
+  <td class="num">${pillHtml(a.backlog,8,30)}</td>
+  <td class="num">${fmt(a.medRes)}</td>
+  <td class="num" ${a.avgRes>100?'style="color:var(--red);font-weight:700;"':''}>${fmt(a.avgRes)}</td>
+  <td class="num">${fmt(a.p90Res)}</td>
+  <td>${riskHtml(a)}</td>
+</tr>`));
+
+fill('srtTableBody', categoryData.map(r => `<tr>
+  <td class="name">${r.name}</td>
+  <td class="num">${r.tickets}</td><td class="num">${r.open}</td>
+  <td class="num">${pillHtml(r.backlog,10,25)}</td>
+  ${hrsCell(r.medRes)}<td class="num">${fmt(r.p90Res)}</td>
+  <td class="num">${r.timeShare}%</td>
+</tr>`));
+
+fill('featureTableBody', featureData.slice(0,20).map(r => `<tr>
+  <td class="name">${r.name}</td><td class="num">${r.tickets}</td><td class="num">${r.open}</td>
+  ${hrsCell(r.medRes)}<td class="num">${fmt(r.p90Res)}</td>
+</tr>`));
+
+fill('ttypeTableBody', ttypeData.map(r => `<tr>
+  <td class="name">${r.name}</td><td class="num">${r.tickets}</td><td class="num">${r.open}</td>
+  ${hrsCell(r.medRes)}<td class="num">${fmt(r.p90Res)}</td>
+</tr>`));
+
+fill('channelTableBody', channelData.map(c => `<tr>
+  <td class="name">${c.name}</td><td class="num">${c.tickets}</td>
+  <td class="num"><span class="pill pill-violet">${c.pct}%</span></td>
+</tr>`));
+
+buildProgressBars('accountBacklogBars',
+  accountData.filter(a => a.backlog > 0).sort((a,b) => b.backlog - a.backlog || b.open - a.open)
+    .map(a => ({label:`${a.name} (${a.open}/${a.tickets} open)`, value:a.backlog})), 100);
+
+// ─── CHARTS ──────────────────────────────────────────────────────────────────
+if (window.Chart) {
+Chart.defaults.font.family="'Inter',system-ui,sans-serif";
+Chart.defaults.color=cssVar('--gray-500')||'#6B7280';
+Chart.defaults.plugins.legend.labels.boxWidth=12;
+Chart.defaults.plugins.legend.labels.padding=16;
+const hbar=(id,labels,data,colors,borders,xTitle)=>new Chart(document.getElementById(id),{
+  type:'bar',
+  data:{labels, datasets:[{data, backgroundColor:colors, borderColor:borders, borderWidth:1, borderRadius:4}]},
+  options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:GRID}, title:{display:!!xTitle, text:xTitle}}, y:{grid:{display:false}, ticks:{font:{size:11}}}}}
+});
+
+new Chart(document.getElementById('weeklyChart'), {
+  type:'bar',
+  data:{
+    labels: ['1 Nov','2–8 Nov','9–15 Nov','16–22 Nov','23–29 Nov','30 Nov'],
+    datasets:[
+      {label:'Tickets', data:weeklyData.map(w=>w.tickets), backgroundColor:VS+'22', borderColor:VS, borderWidth:2, borderRadius:4, order:2},
+      {label:'Open Backlog', data:weeklyData.map(w=>w.open), type:'line', borderColor:RED, backgroundColor:RED+'22', borderWidth:2, pointBackgroundColor:RED, pointRadius:4, tension:0.3, fill:true, order:1, yAxisID:'y1'}
+    ]
+  },
+  options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{position:'top'}, tooltip:{mode:'index'}},
+    scales:{x:{grid:{display:false}}, y:{title:{display:true,text:'Tickets'}, grid:{color:GRID}},
+      y1:{position:'right', title:{display:true,text:'Open Backlog'}, grid:{display:false}, ticks:{color:RED, precision:0}}}}
+});
+
+new Chart(document.getElementById('bucketDonut'), {
+  type:'doughnut',
+  data:{labels: bucketData.map(b=>b.name),
+    datasets:[{data:bucketData.map(b=>b.tickets), backgroundColor:['#4A3CE1','#A49DF0','#EF4444','#C9C4F6','#F59E0B','#E4E2FB'], borderWidth:2, borderColor:cssVar('--surface')||'#fff'}]},
+  options:{responsive:true, maintainAspectRatio:false, cutout:'62%',
+    plugins:{legend:{position:'right', labels:{font:{size:11}}},
+      tooltip:{callbacks:{label:ctx=>{const tot=bucketData.reduce((s,b)=>s+b.tickets,0); return ` ${ctx.label}: ${ctx.parsed} (${(ctx.parsed/tot*100).toFixed(1)}%)`;}}}}}
+});
+
+new Chart(document.getElementById('agentVolumeChart'), {
+  type:'bar',
+  data:{labels: agentData.map(a=>a.name),
+    datasets:[
+      {label:'Closed', data:agentData.map(a=>a.closed), backgroundColor:VS+'99', borderRadius:3, stack:'s'},
+      {label:'Open',   data:agentData.map(a=>a.open),   backgroundColor:RED+'cc', borderRadius:3, stack:'s'}
+    ]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}},
+    scales:{x:{stacked:true, grid:{display:false}}, y:{stacked:true, grid:{color:GRID}}}}
+});
+
+const names=agentData.map(a=>a.name);
+hbar('agentBacklogChart', names, agentData.map(a=>a.backlog),
+  agentData.map(a=>a.backlog>10?RED+'cc':a.backlog>2?AMB+'cc':GRN+'99'),
+  agentData.map(a=>a.backlog>10?RED:a.backlog>2?AMB:GRN), 'Backlog %');
+hbar('agentMedianChart', names, agentData.map(a=>a.medRes||0),
+  agentData.map(a=>a.medRes>20?RED+'cc':a.medRes>5?AMB+'cc':VS+'99'),
+  agentData.map(a=>a.medRes>20?RED:a.medRes>5?AMB:VS), 'Hours');
+hbar('agentCriticalChart', names, agentData.map(a=>a.bcRate),
+  agentData.map(a=>a.bcRate>20?RED+'cc':a.bcRate>10?AMB+'cc':VS50+'99'),
+  agentData.map(a=>a.bcRate>20?RED:a.bcRate>10?AMB:VS50), 'Business Critical %');
+
+const top15=accountData.slice(0,15);
+new Chart(document.getElementById('accountVolumeChart'), {
+  type:'bar',
+  data:{labels: top15.map(a=>a.name),
+    datasets:[
+      {label:'Closed', data:top15.map(a=>a.tickets-a.open), backgroundColor:VS+'99', borderRadius:3, stack:'s'},
+      {label:'Open',   data:top15.map(a=>a.open), backgroundColor:RED+'cc', borderRadius:3, stack:'s'}
+    ]},
+  options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}},
+    scales:{x:{stacked:true, grid:{color:GRID}}, y:{stacked:true, grid:{display:false}, ticks:{font:{size:11}}}}}
+});
+
+const cat12=categoryData.slice(0,12);
+hbar('requestTypeChart', cat12.map(r=>r.name), cat12.map(r=>r.tickets),
+  cat12.map(r=>r.backlog>10?RED+'99':VS+'99'), cat12.map(r=>r.backlog>10?RED:VS));
+const f12=featureData.slice(0,12);
+hbar('featureChart', f12.map(f=>f.name), f12.map(f=>f.tickets),
+  f12.map(f=>f.backlog>10?RED+'99':VS+'99'), f12.map(f=>f.backlog>10?RED:VS));
+}
+
+// restore last tab
+try {
+  const t = sessionStorage.getItem('novtab');
+  if (t && document.getElementById('tab-'+t)) {
+    const btn=[...document.querySelectorAll('.tab-btn')].find(b=>b.getAttribute('onclick').includes("'"+t+"'"));
+    if (btn) switchTab(t, btn);
+  }
+} catch(e) {}
+</script>
+</body>
+</html>
+
+</body></html>
